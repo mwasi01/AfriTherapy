@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Program - MedExercise Helper</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background-color: #f8f9fa; }
+        .header { background-color: #ffc107; color: black; padding: 15px; text-align: center; }
+        .menu { background: white; padding: 10px; text-align: center; }
+        .menu a { margin: 0 15px; text-decoration: none; color: #007bff; }
+        .container { padding: 20px; }
+        .program-exercises { list-style: none; padding: 0; }
+        .program-exercises li { background: white; margin: 10px 0; padding: 15px; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
+        .sets-reps { display: flex; gap: 10px; }
+        .sets-reps input { width: 50px; }
+        .finalize-box { background: white; padding: 20px; margin-top: 30px; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); text-align: center; }
+        .finalize-box input { margin-bottom: 10px; padding: 10px; width: 80%; }
+        .finalize-box button { background-color: #28a745; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Create Patient Exercise Program</h1>
+    </div>
+    <div class="menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="library.html">Library</a>
+        <a href="program-builder.html">Create Program</a>
+    </div>
+    <div class="container">
+        <h2>Current Exercises in Program</h2>
+        <ul class="program-exercises">
+            <li>
+                <div>
+                    <strong>Shoulder Abduction</strong>
+                    <p>Standing, strengthen shoulder muscles.</p>
+                </div>
+                <div class="sets-reps">
+                    Sets: <input type="number" value="3">
+                    Reps: <input type="number" value="10">
+                </div>
+            </li>
+            <li>
+                <div>
+                    <strong>Seated Knee Extension</strong>
+                    <p>Strengthen quadriceps.</p>
+                </div>
+                <div class="sets-reps">
+                    Sets: <input type="number" value="2">
+                    Reps: <input type="number" value="15">
+                </div>
+            </li>
+        </ul>
+
+        <p><a href="library.html">+ Click here to add more exercises from the library</a></p>
+
+        <div class="finalize-box">
+            <h3>Finalize and Assign to Patient</h3>
+            <input type="text" placeholder="Enter Patient's Name"><br>
+            <input type="text" placeholder="Enter Patient's Phone Number for Link"><br>
+            <button onclick="location.href='patient-view.html'">Generate Patient Exercise Link</button>
+        </div>
+    </div>
+</body>
+</html>

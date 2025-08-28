@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - AfriTherapy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #0e4c8a;
+            --accent: #f97316;
+            --light: #f3f4f6;
+            --dark: #1f2937;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text: #374151;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            background-color: #fafbfc;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo i {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover, nav a.active {
+            color: var(--primary);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            font-size: 0.9rem;
+        }
+        
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f0ff 100%);
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .page-header h1 {
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text);
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+        
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .breadcrumb span {
+            color: var(--text);
+        }
+        
+        /* Features Navigation */
+        .features-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 60px;
+            padding: 0 20px;
+        }
+        
+        .feature-nav-item {
+            padding: 12px 25px;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .feature-nav-item:hover, .feature-nav-item.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Features Showcase */
+        .feature-section {
+            margin-bottom: 80px;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .section-header p {
+            color: var(--text);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .feature-card p {
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+        
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-list i {
+            color: var(--success);
+        }
+        
+        /* Feature Highlight */
+        .feature-highlight {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-bottom: 80px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .highlight-content {
+            padding: 40px;
+        }
+        
+        .highlight-content h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+        
+        .highlight-content p {
+            color: var(--text);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .highlight-image {
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .highlight-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 80px 0;
+            border-radius: 10px;
+            margin-bottom: 80px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        
+        .stat-item h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .stat-item p {
+            opacity: 0.9;
+        }
+        
+        /* Testimonials */
+        .testimonials-section {
+            margin-bottom: 80px;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text);
+            margin-bottom: 20px;
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .testimonial-text:before {
+            content: """;
+            position: absolute;
+            left: 0;
+            top: -15px;
+            font-size: 4rem;
+            color: var(--light);
+            font-family: Georgia, serif;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .author-details h4 {
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .author-details p {
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: white;
+            border-radius: 10px;
+            padding: 60px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 60px;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            color: var(--text);
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .feature-highlight {
+                grid-template-columns: 1fr;
+            }
+            
+            .highlight-image {
+                height: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .features-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .feature-nav-item {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-section {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>AfriTherapy</span>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="features.html" class="active">Features</a></li>
+                    <li><a href="library.html">Exercise Library</a></li>
+                    <li><a href="program-builder.html">Program Builder</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                </ul>
+            </nav>
+            
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-outline">Log In</a>
+                <a href="#" class="btn btn-primary">Sign Up Free</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> <span>/</span> <span>Features</span>
+            </div>
+            <h1>Powerful Features for African Healthcare</h1>
+            <p>Discover how AfriTherapy helps medical professionals across Africa deliver better patient outcomes with digital exercise therapy</p>
+        </div>
+    </section>
+
+    <!-- Features Navigation -->
+    <div class="container">
+        <div class="features-nav">
+            <div class="feature-nav-item active">
+                <i class="fas fa-dumbbell"></i> Exercise Library
+            </div>
+            <div class="feature-nav-item">
+                <i class="fas fa-users"></i> Patient Management
+            </div>
+            <div class="feature-nav-item">
+                <i class="fas fa-chart-line"></i> Progress Tracking
+            </div>
+            <div class="feature-nav-item">
+                <i class="fas fa-video"></i> Telehealth
+            </div>
+            <div class="feature-nav-item">
+                <i class="fas fa-mobile-alt"></i> Mobile App
+            </div>
+        </div>
+    </div>
+
+    <!-- Exercise Library Features -->
+    <section class="container feature-section">
+        <div class="section-header">
+            <h2>Comprehensive Exercise Library</h2>
+            <p>Access over 2,000 evidence-based exercises designed for African healthcare contexts</p>
+        </div>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3>Advanced Search & Filtering</h3>
+                <p>Quickly find exercises by body part, condition, difficulty level, or equipment requirements.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Filter by body region</li>
+                    <li><i class="fas fa-check"></i> Search by medical condition</li>
+                    <li><i class="fas fa-check"></i> Sort by difficulty level</li>
+                    <li><i class="fas fa-check"></i> Equipment-based filtering</li>
+                </ul>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-film"></i>
+                </div>
+                <h3>HD Video Demonstrations</h3>
+                <p>Each exercise includes high-quality video demonstrations with proper form and technique.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Professional video content</li>
+                    <li><i class="fas fa-check"></i> Multiple camera angles</li>
+                    <li><i class="fas fa-check"></i> Form correction tips</li>
+                    <li><i class="fas fa-check"></i> Download for offline use</li>
+                </ul>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-plus-circle"></i>
+                </div>
+                <h3>Custom Exercise Creation</h3>
+                <p>Create your own exercises with instructions, photos, and videos tailored to your patients' needs.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Upload custom videos</li>
+                    <li><i class="fas fa-check"></i> Add detailed instructions</li>
+                    <li><i class="fas fa-check"></i> Set parameters & precautions</li>
+                    <li><i class="fas fa-check"></i> Share with your team</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Highlight -->
+    <section class="container feature-highlight">
+        <div class="highlight-content">
+            <h2>Designed for African Healthcare Contexts</h2>
+            <p>Our exercise library includes content specifically created for common conditions and treatment approaches used across Africa, with consideration for available equipment and cultural considerations.</p>
+            <p>Exercises are designed to be effective even with limited resources, making them perfect for both urban clinics and rural healthcare facilities.</p>
+            <a href="#" class="btn btn-primary">Explore Exercise Library</a>
+        </div>
+        <div class="highlight-image">
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1740&q=80" alt="African healthcare professional">
+        </div>
+    </section>
+
+    <!-- Patient Management Features -->
+    <section class="container feature-section">
+        <div class="section-header">
+            <h2>Patient Management Tools</h2>
+            <p>Streamline your practice with powerful patient management features</p>
+        </div>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h3>Easy Patient Onboarding</h3>
+                <p>Quickly add patients to your practice with customizable intake forms and medical history templates.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Digital intake forms</li>
+                    <li><i class="fas fa-check"></i> Medical history templates</li>
+                    <li><i class="fas fa-check"></i> Photo consent management</li>
+                    <li><i class="fas fa-check"></i> Bulk import options</li>
+                </ul>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-sticky-note"></i>
+                </div>
+                <h3>Clinical Notes & Documentation</h3>
+                <p>Efficiently document patient sessions with customizable note templates and voice-to-text capabilities.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Custom note templates</li>
+                    <li><i class="fas fa-check"></i> Voice-to-text dictation</li>
+                    <li><i class="fas fa-check"></i> SOAP note format</li>
+                    <li><i class="fas fa-check"></i> Export to PDF</li>
+                </ul>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h3>Appointment Scheduling</h3>
+                <p>Manage your calendar with intuitive scheduling tools that sync across all your devices.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Online booking portal</li>
+                    <li><i class="fas fa-check"></i> Automated reminders</li>
+                    <li><i class="fas fa-check"></i> Waitlist management</li>
+                    <li><i class="fas fa-check"></i> Calendar sync</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="container stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>2,000+</h3>
+                <p>Evidence-Based Exercises</p>
+            </div>
+            <div class="stat-item">
+                <h3>5,000+</h3>
+                <p>Healthcare Professionals</p>
+            </div>
+            <div class="stat-item">
+                <h3>15+</h3>
+                <p>African Countries Served</p>
+            </div>
+            <div class="stat-item">
+                <h3>98%</h3>
+                <p>Customer Satisfaction</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="container testimonials-section">
+        <div class="section-header">
+            <h2>Trusted by African Healthcare Professionals</h2>
+            <p>See what medical professionals across Africa are saying about AfriTherapy</p>
+        </div>
+        
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">AfriTherapy has transformed how I manage my patients' recovery. The exercise library is comprehensive and the tracking features help me provide better care even when patients are in remote areas.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">DK</div>
+                    <div class="author-details">
+                        <h4>Dr. Kofi Mensah</h4>
+                        <p>Physiotherapist, Ghana</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <p class="testimonial-text">My patients love the mobile app! It's easy to use even with limited internet connectivity. This is exactly what African healthcare needs - technology that works in our context.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">NN</div>
+                    <div class="author-details">
+                        <h4>Nurse Naledi</h4>
+                        <p>Clinical Nurse, South Africa</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <p class="testimonial-text">As a surgeon, I recommend AfriTherapy to all my post-operative patients. The progress reports help me monitor their recovery between follow-ups, saving me time and improving outcomes.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">AY</div>
+                    <div class="author-details">
+                        <h4>Dr. Amina Yusuf</h4>
+                        <p>Orthopedic Surgeon, Nigeria</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="container cta-section">
+        <h2>Ready to Transform Your Practice?</h2>
+        <p>Join hundreds of African healthcare professionals using AfriTherapy to improve patient outcomes with digital exercise therapy.</p>
+        <div class="cta-buttons">
+            <a href="#" class="btn btn-primary">Start Free Trial</a>
+            <a href="#" class="btn btn-outline">Schedule a Demo</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>AfriTherapy</h3>
+                    <p>Exercise therapy platform designed specifically for African healthcare professionals and their patients.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Features</h3>
+                    <ul>
+                        <li><a href="#">Exercise Library</a></li>
+                        <li><a href="#">Patient Management</a></li>
+                        <li><a href="#">Progress Tracking</a></li>
+                        <li><a href="#">Telehealth</a></li>
+                        <li><a href="#">Mobile App</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">Webinars</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Partners</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 AfriTherapy. All rights reserved. Designed for African healthcare professionals.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Feature navigation
+            const featureNavItems = document.querySelectorAll('.feature-nav-item');
+            
+            featureNavItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    featureNavItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Scroll to appropriate section
+                    // In a real implementation, this would scroll to the corresponding section
+                    console.log('Navigating to: ' + this.textContent.trim());
+                });
+            });
+            
+            // Animate stats counting
+            const statItems = document.querySelectorAll('.stat-item h3');
+            const hasAnimated = {};
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const stat = entry.target;
+                        const statId = stat.textContent;
+                        
+                        if (!hasAnimated[statId]) {
+                            hasAnimated[statId] = true;
+                            
+                            let targetValue = parseInt(stat.textContent.replace('+', '').replace('%', ''));
+                            let currentValue = 0;
+                            let increment = targetValue / 50;
+                            
+                            const timer = setInterval(() => {
+                                currentValue += increment;
+                                if (currentValue >= targetValue) {
+                                    clearInterval(timer);
+                                    stat.textContent = targetValue + (stat.textContent.includes('+') ? '+' : (stat.textContent.includes('%') ? '%' : ''));
+                                } else {
+                                    stat.textContent = Math.floor(currentValue) + (stat.textContent.includes('+') ? '+' : (stat.textContent.includes('%') ? '%' : ''));
+                                }
+                            }, 40);
+                        }
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            statItems.forEach(stat => {
+                observer.observe(stat);
+            });
+            
+            // Testimonial carousel functionality would go here
+            // In a real implementation, this would cycle through testimonials
+        });
+    </script>
+</body>
+</html>

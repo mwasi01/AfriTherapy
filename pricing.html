@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - AfriTherapy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #0e4c8a;
+            --accent: #f97316;
+            --light: #f3f4f6;
+            --dark: #1f2937;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text: #374151;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            background-color: #fafbfc;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo i {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover, nav a.active {
+            color: var(--primary);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            font-size: 0.9rem;
+        }
+        
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f0ff 100%);
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .page-header h1 {
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text);
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+        
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .breadcrumb span {
+            color: var(--text);
+        }
+        
+        /* Pricing Tabs */
+        .pricing-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            max-width: 400px;
+            margin: 0 auto 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .pricing-tab {
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .pricing-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Pricing Plans */
+        .pricing-plans {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 10px;
+            padding: 40px 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pricing-card.popular {
+            border: 2px solid var(--primary);
+            transform: scale(1.03);
+        }
+        
+        .pricing-card.popular:hover {
+            transform: scale(1.03) translateY(-10px);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .pricing-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+        
+        .pricing-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .pricing-description {
+            color: var(--text);
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+        
+        .price {
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            margin-bottom: 30px;
+        }
+        
+        .currency {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-right: 5px;
+        }
+        
+        .amount {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--dark);
+            line-height: 1;
+        }
+        
+        .period {
+            font-size: 1rem;
+            color: var(--text);
+            margin-left: 5px;
+        }
+        
+        .price-note {
+            font-size: 0.9rem;
+            color: var(--text);
+            margin-top: 5px;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        
+        .features-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .features-list i {
+            color: var(--success);
+        }
+        
+        .pricing-button {
+            width: 100%;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            background: white;
+            border-radius: 10px;
+            padding: 50px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--text);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid var(--light);
+            padding-bottom: 20px;
+        }
+        
+        .faq-question {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            color: var(--text);
+            line-height: 1.6;
+            padding-right: 30px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 60px;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-light {
+            background: white;
+            color: var(--primary);
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .btn-light:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline-light {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .btn-outline-light:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .pricing-plans {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+            
+            .pricing-card.popular:hover {
+                transform: translateY(-10px);
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .faq-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>AfriTherapy</span>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="library.html">Exercise Library</a></li>
+                    <li><a href="program-builder.html">Program Builder</a></li>
+                    <li><a href="pricing.html" class="active">Pricing</a></li>
+                </ul>
+            </nav>
+            
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-outline">Log In</a>
+                <a href="#" class="btn btn-primary">Sign Up Free</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> <span>/</span> <span>Pricing</span>
+            </div>
+            <h1>Simple, Transparent Pricing</h1>
+            <p>Choose the plan that works best for your practice. All plans include full access to our exercise library and patient management tools.</p>
+        </div>
+    </section>
+
+    <!-- Pricing Tabs -->
+    <div class="container">
+        <div class="pricing-tabs">
+            <div class="pricing-tab active">Monthly</div>
+            <div class="pricing-tab">Annual (Save 20%)</div>
+        </div>
+    </div>
+
+    <!-- Pricing Plans -->
+    <section class="container pricing-plans">
+        <!-- Basic Plan -->
+        <div class="pricing-card">
+            <div class="pricing-icon">
+                <i class="fas fa-user"></i>
+            </div>
+            <h3 class="pricing-title">Basic</h3>
+            <p class="pricing-description">For individual practitioners starting with digital therapy</p>
+            
+            <div class="price">
+                <span class="currency">KES</span>
+                <span class="amount">1,500</span>
+                <span class="period">/month</span>
+            </div>
+            <p class="price-note">Billed monthly</p>
+            
+            <ul class="features-list">
+                <li><i class="fas fa-check"></i> 1 Clinician</li>
+                <li><i class="fas fa-check"></i> Up to 20 patients</li>
+                <li><i class="fas fa-check"></i> Full exercise library</li>
+                <li><i class="fas fa-check"></i> Basic reporting</li>
+                <li><i class="fas fa-check"></i> Email support</li>
+                <li><i class="fas fa-times" style="color: var(--danger);"></i> <span>No telehealth features</span></li>
+            </ul>
+            
+            <button class="btn btn-outline pricing-button">Get Started</button>
+        </div>
+        
+        <!-- Professional Plan (Popular) -->
+        <div class="pricing-card popular">
+            <div class="popular-badge">MOST POPULAR</div>
+            <div class="pricing-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <h3 class="pricing-title">Professional</h3>
+            <p class="pricing-description">For established practices with multiple clinicians</p>
+            
+            <div class="price">
+                <span class="currency">KES</span>
+                <span class="amount">4,500</span>
+                <span class="period">/month</span>
+            </div>
+            <p class="price-note">Billed monthly</p>
+            
+            <ul class="features-list">
+                <li><i class="fas fa-check"></i> 3 Clinicians</li>
+                <li><i class="fas fa-check"></i> Up to 100 patients</li>
+                <li><i class="fas fa-check"></i> Full exercise library</li>
+                <li><i class="fas fa-check"></i> Advanced reporting</li>
+                <li><i class="fas fa-check"></i> Priority support</li>
+                <li><i class="fas fa-check"></i> Telehealth features</li>
+                <li><i class="fas fa-check"></i> Custom exercise creation</li>
+            </ul>
+            
+            <button class="btn btn-primary pricing-button">Get Started</button>
+        </div>
+        
+        <!-- Enterprise Plan -->
+        <div class="pricing-card">
+            <div class="pricing-icon">
+                <i class="fas fa-hospital"></i>
+            </div>
+            <h3 class="pricing-title">Enterprise</h3>
+            <p class="pricing-description">For hospitals and large healthcare organizations</p>
+            
+            <div class="price">
+                <span class="currency">KES</span>
+                <span class="amount">12,000</span>
+                <span class="period">/month</span>
+            </div>
+            <p class="price-note">Billed monthly</p>
+            
+            <ul class="features-list">
+                <li><i class="fas fa-check"></i> Unlimited clinicians</li>
+                <li><i class="fas fa-check"></i> Unlimited patients</li>
+                <li><i class="fas fa-check"></i> Full exercise library</li>
+                <li><i class="fas fa-check"></i> Advanced analytics</li>
+                <li><i class="fas fa-check"></i> 24/7 dedicated support</li>
+                <li><i class="fas fa-check"></i> Telehealth features</li>
+                <li><i class="fas fa-check"></i> White-label options</li>
+                <li><i class="fas fa-check"></i> API access</li>
+            </ul>
+            
+            <button class="btn btn-outline pricing-button">Contact Sales</button>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="container faq-section">
+        <div class="section-title">
+            <h2>Frequently Asked Questions</h2>
+            <p>Everything you need to know about our pricing and plans</p>
+        </div>
+        
+        <div class="faq-list">
+            <div class="faq-item">
+                <h3 class="faq-question">Can I change plans anytime? <i class="fas fa-chevron-down"></i></h3>
+                <p class="faq-answer">Yes, you can upgrade or downgrade your plan at any time. When upgrading, the new rate will be applied immediately. When downgrading, the change will take effect at the end of your current billing cycle.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3 class="faq-question">Is there a setup fee? <i class="fas fa-chevron-down"></i></h3>
+                <p class="faq-answer">No, there are no setup fees for any of our plans. You only pay the monthly or annual subscription fee.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3 class="faq-question">Do you offer discounts for NGOs or non-profits? <i class="fas fa-chevron-down"></i></h3>
+                <p class="faq-answer">Yes, we offer special pricing for registered non-governmental organizations and non-profit healthcare providers. Please contact our sales team for more information.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3 class="faq-question">What payment methods do you accept? <i class="fas fa-chevron-down"></i></h3>
+                <p class="faq-answer">We accept M-Pesa, credit/debit cards, and bank transfers for Kenyan customers. For international customers, we accept credit cards and PayPal.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3 class="faq-question">Can I cancel my subscription? <i class="fas fa-chevron-down"></i></h3>
+                <p class="faq-answer">Yes, you can cancel your subscription at any time. There are no cancellation fees, and you'll continue to have access until the end of your billing period.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="container cta-section">
+        <h2>Ready to Transform Your Practice?</h2>
+        <p>Join hundreds of African healthcare professionals using AfriTherapy to improve patient outcomes with digital exercise therapy.</p>
+        <div class="cta-buttons">
+            <a href="#" class="btn-light"><i class="fas fa-calendar"></i> Book a Demo</a>
+            <a href="#" class="btn-outline-light"><i class="fas fa-question-circle"></i> Contact Sales</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>AfriTherapy</h3>
+                    <p>Exercise therapy platform designed specifically for African healthcare professionals and their patients.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Features</h3>
+                    <ul>
+                        <li><a href="#">Exercise Library</a></li>
+                        <li><a href="#">Patient Management</a></li>
+                        <li><a href="#">Progress Tracking</a></li>
+                        <li><a href="#">Telehealth</a></li>
+                        <li><a href="#">Mobile App</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">Webinars</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Partners</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 AfriTherapy. All rights reserved. Designed for African healthcare professionals.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // FAQ toggle functionality
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    const icon = this.querySelector('i');
+                    
+                    if (answer.style.display === 'block') {
+                        answer.style.display = 'none';
+                        icon.classList.remove('fa-chevron-up');
+                        icon.classList.add('fa-chevron-down');
+                    } else {
+                        answer.style.display = 'block';
+                        icon.classList.remove('fa-chevron-down');
+                        icon.classList.add('fa-chevron-up');
+                    }
+                });
+            });
+            
+            // Pricing tabs functionality
+            const pricingTabs = document.querySelectorAll('.pricing-tab');
+            
+            pricingTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    pricingTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Update prices based on selection
+                    const amounts = document.querySelectorAll('.amount');
+                    const periods = document.querySelectorAll('.period');
+                    const notes = document.querySelectorAll('.price-note');
+                    
+                    if (this.textContent.includes('Annual')) {
+                        // Apply 20% discount for annual pricing
+                        amounts.forEach(amount => {
+                            const monthlyPrice = parseInt(amount.textContent);
+                            const annualPrice = Math.round(monthlyPrice * 12 * 0.8); // 20% discount
+                            amount.textContent = annualPrice.toLocaleString();
+                        });
+                        
+                        periods.forEach(period => {
+                            period.textContent = '/year';
+                        });
+                        
+                        notes.forEach(note => {
+                            note.textContent = 'Billed annually (save 20%)';
+                        });
+                    } else {
+                        // Reset to monthly pricing
+                        amounts.forEach(amount => {
+                            if (amount.parentElement.parentElement.querySelector('.pricing-title').textContent === 'Basic') {
+                                amount.textContent = '1,500';
+                            } else if (amount.parentElement.parentElement.querySelector('.pricing-title').textContent === 'Professional') {
+                                amount.textContent = '4,500';
+                            } else {
+                                amount.textContent = '12,000';
+                            }
+                        });
+                        
+                        periods.forEach(period => {
+                            period.textContent = '/month';
+                        });
+                        
+                        notes.forEach(note => {
+                            note.textContent = 'Billed monthly';
+                        });
+                    }
+                });
+            });
+            
+            // Plan button interactions
+            const planButtons = document.querySelectorAll('.pricing-button');
+            
+            planButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const plan = this.closest('.pricing-card').querySelector('.pricing-title').textContent;
+                    
+                    // Show a confirmation message
+                    const originalText = this.textContent;
+                    this.innerHTML = '<i class="fas fa-check"></i> Selected';
+                    
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                    }, 2000);
+                    
+                    // In a real application, this would redirect to a signup page
+                    console.log(`Selected plan: ${plan}`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

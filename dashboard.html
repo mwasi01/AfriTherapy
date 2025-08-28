@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - MedExercise Helper</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background-color: #f8f9fa; }
+        .header { background-color: #007bff; color: white; padding: 15px; text-align: center; }
+        .menu { background: white; padding: 10px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .menu a { margin: 0 15px; text-decoration: none; color: #007bff; font-weight: bold; }
+        .container { padding: 20px; }
+        .patient-list { list-style: none; padding: 0; }
+        .patient-list li { background: white; margin: 10px 0; padding: 15px; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Clinician Dashboard</h1>
+    </div>
+    <div class="menu">
+        <a href="dashboard.html">Home</a>
+        <a href="library.html">Exercise Library</a>
+        <a href="program-builder.html">Create Program</a>
+    </div>
+    <div class="container">
+        <h2>My Patients</h2>
+        <ul class="patient-list">
+            <li><strong>John Doe</strong> - Lower Back Pain - <a href="program-builder.html">View Program</a></li>
+            <li><strong>Jane Smith</strong> - Post-Surgical Knee - <a href="program-builder.html">View Program</a></li>
+            <li><strong>Mike Johnson</strong> - Shoulder Rehab - <a href="program-builder.html">View Program</a></li>
+        </ul>
+        <button onclick="location.href='program-builder.html'">+ Create New Program</button>
+    </div>
+</body>
+</html>
